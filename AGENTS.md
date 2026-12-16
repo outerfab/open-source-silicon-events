@@ -62,6 +62,7 @@ Speakers live in `speakers/<uuid>.speaker.json` (flat folder, no subfolders), sc
 2. Does the speaker agree to a public profile? Who confirmed this?
 3. A short bio of 1–3 factual sentences, from a public source. Never write a bio from guesses or private knowledge. Leave it out if unsure.
 4. Public links (website, GitHub, ...). No e-mail, phone or home address.
+   Optional `identity`: the `@id` (https, with fragment, e.g. `https://example.org/#person`) that the person's own site actually serves for them in its JSON-LD. Check the page source; never invent one. Leave it out otherwise.
 5. Image URL (https) with alt text, topics (optional).
 6. Where was this verified (URL)? That becomes `source`. Set `lastVerified` to today.
 

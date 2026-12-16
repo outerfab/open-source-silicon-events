@@ -45,13 +45,19 @@ export function resolveSpeakers(events, speakers) {
   const byId = new Map(speakers.map((s) => [s.id, s]));
   const errors = [];
   for (const s of speakers) s._events = [];
+  const seenIdentity = new Map();
+  for (const s of speakers) {
+    if (!s.identity) continue;
+    if (seenIdentity.has(s.identity)) errors.push(`${s._file}: identity ${s.identity} is already used by ${seenIdentity.get(s.identity)}`);
+    else seenIdentity.set(s.identity, s._file);
+  }
   for (const e of events) {
     e._speakers = (e.speakers || []).flatMap((x) => {
       if (!x.speakerId) return [x];
       const s = byId.get(x.speakerId);
       if (!s) { errors.push(`${e._file}: speakerId ${x.speakerId} does not exist in speakers/`); return []; }
       s._events.push({ event: e, talk: x.talk });
-      return [{ name: s.name, ...(s.affiliation && { affiliation: s.affiliation }), speakerId: s.id, ...(x.talk && { talk: x.talk }) }];
+      return [{ name: s.name, ...(s.affiliation && { affiliation: s.affiliation }), speakerId: s.id, ...(s.identity && { identity: s.identity }), ...(x.talk && { talk: x.talk }) }];
     });
   }
   for (const s of speakers) s._events.sort((a, b) => b.event.start.localeCompare(a.event.start));
@@ -62,7 +68,7 @@ export function speakerJsonLd(s, { context = true } = {}) {
   const j = {};
   if (context) j["@context"] = "https://schema.org";
   j["@type"] = "Person";
-  j["@id"] = speakerUrl(s);
+  j["@id"] = s.identity || speakerUrl(s);
   j.url = speakerUrl(s);
   j.identifier = s.id;
   j.name = s.name;
