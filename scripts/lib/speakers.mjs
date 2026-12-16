@@ -45,6 +45,12 @@ export function resolveSpeakers(events, speakers) {
   const byId = new Map(speakers.map((s) => [s.id, s]));
   const errors = [];
   for (const s of speakers) s._events = [];
+  const seenIdentity = new Map();
+  for (const s of speakers) {
+    if (!s.identity) continue;
+    if (seenIdentity.has(s.identity)) errors.push(`${s._file}: identity ${s.identity} is already used by ${seenIdentity.get(s.identity)}`);
+    else seenIdentity.set(s.identity, s._file);
+  }
   for (const e of events) {
     e._speakers = (e.speakers || []).flatMap((x) => {
       if (!x.speakerId) return [x];

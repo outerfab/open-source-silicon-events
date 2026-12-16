@@ -25,6 +25,12 @@ body:
       label: Public links (optional)
       description: Website, GitHub, Mastodon, LinkedIn. One per line.
   - type: input
+    id: identity
+    attributes:
+      label: Identity @id (optional)
+      description: The @id your own site serves for you in its JSON-LD (e.g. https://example.org/#person). Leave empty if your site has none.
+      placeholder: "https://"
+  - type: input
     id: events
     attributes: { label: Event(s) the speaker appears at (link or issue number), optional }
   - type: dropdown
